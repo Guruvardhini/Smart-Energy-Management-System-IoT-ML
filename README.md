@@ -22,6 +22,12 @@ This project focuses on developing a Smart Energy Management System using IoT an
 ## Working Principle
 The system uses sensors and camera-based machine learning to identify room conditions and human presence. The ESP32 processes the collected information and automatically controls electrical appliances such as lights and fans based on occupancy and environmental conditions.
 
+## Project Modules
+1. **Capturing Face Data:** Captures face images using a camera and OpenCV.
+2. **Training Face Data:** Trains the face recognition model using captured images.
+3. **Detecting Face Data:** Identifies faces using the trained model and communicates through serial communication.
+4. **Controlling Mechanism:** Uses ESP32 to control the hardware mechanism.
+
 ## My Role and Contribution
 **Team Leader**
 
@@ -39,9 +45,18 @@ The system uses sensors and camera-based machine learning to identify room condi
 Academic Team Project and Research Paper Presentation
 
 ## Tools and Technologies
-- ESP32
-- Embedded Systems
-- IoT
-- Machine Learning
-- Sensor Interfacing
+- **Hardware:** ESP32, IR Sensors, DHT11, LDR
+- **Programming:** Python, Embedded C/C++
+- **Software and Libraries:** OpenCV, Arduino IDE
+- **Technologies:** IoT, Machine Learning, Sensor Interfacing
 
+## Project Documentation
+The following documents are available in the `Documentation` folder:
+- Project Report
+- Research Paper
+- ICSSAS 2025 Presentation Certificate
+
+## Source Code
+The source code is organized in the `Code` folder:
+- **Python:** Face data capturing, training, and detection.
+- **ESP32:** Hardware controlling mechanism.

@@ -1,0 +1,44 @@
+#include <ESP32Servo.h>
+#define buzzer 23
+#define sw 25
+Servomyservo;
+// Create a servo object
+int servoPin =18; //Connect theservo to pin9
+char receivedData; // Store serial input
+void setup()
+{ ESP32PWM::allocateTimer(0);
+ESP32PWM::allocateTimer(1);
+ESP32PWM::allocateTimer(2);
+ESP32PWM::allocateTimer(3);
+myservo.setPeriodHertz(50); // standard 50 hz servo
+myservo.attach(servoPin, 1000, 2000);
+pinMode(sw,INPUT_PULLUP);
+pinMode(buzzer, OUTPUT); Serial.begin(9600);
+// Start serial communication
+//myServo.attach(servoPin); // Attach the servo to the pin
+myservo.write(0); // Start with servo closed
+}
+void loop() {
+if (Serial.available() > 0) {
+// Checkifdataisreceived
+receivedData = Serial.read(); // Read the data
+if (receivedData == '1' | receivedData == '2' | receivedData == '3')
+{ myservo.write(120); // Open the servo for known persons
+digitalWrite(buzzer, 0);
+delay(100);
+}else if (receivedData == '5')
+{ if (digitalRead(sw) == 0)
+{ myservo.write(120);
+} else
+{ myservo.write(0);
+}
+// Close the servo forunknownpersons
+digitalWrite(buzzer, 1);
+delay(100);
+digitalWrite(buzzer, 0);
+delay(100);
+} else
+{ myservo.write(0);
+}
+}
+}
